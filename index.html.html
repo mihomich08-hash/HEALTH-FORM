@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Health Declaration Form</title>
+
+<style>
+
+<script>
+const canvas = document.getElementById('signature-pad');
+const ctx = canvas.getContext('2d');
+let drawing = false;
+
+canvas.addEventListener('mousedown', e => { drawing = true; draw(e.offsetX, e.offsetY); });
+canvas.addEventListener('mouseup', e => { drawing = false; ctx.beginPath(); saveSignature(); });
+canvas.addEventListener('mousemove', e => { if(drawing) draw(e.offsetX, e.offsetY); });
+
+canvas.addEventListener('touchstart', e => { drawing = true; draw(e.touches[0].clientX - canvas.offsetLeft, e.touches[0].clientY - canvas.offsetTop); });
+canvas.addEventListener('touchend', e => { drawing = false; ctx.beginPath(); saveSignature(); });
+canvas.addEventListener('touchmove', e => { e.preventDefault(); if(drawing) draw(e.touches[0].clientX - canvas.offsetLeft, e.touches[0].clientY - canvas.offsetTop); });
+
+function draw(x, y){
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#000';
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+}
+
+function saveSignature(){
+    const dataURL = canvas.toDataURL();
+    document.getElementById('signature').value = dataURL;
+}
+
+document.getElementById('clear-sign').addEventListener('click', function(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    document.getElementById('signature').value = '';
+});
+</script>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+padding:30px;
+}
+
+.container{
+max-width:900px;
+background:white;
+padding:30px;
+margin:auto;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+color:#003366;
+}
+
+h2{
+color:#003366;
+border-bottom:2px solid #ddd;
+padding-bottom:5px;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-top:10px;
+}
+
+input, textarea, select{
+width:100%;
+padding:8px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:4px;
+}
+
+.checkbox-group{
+margin-top:5px;
+}
+
+.checkbox-group label{
+font-weight:normal;
+margin-right:15px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th, table td{
+border:1px solid #ccc;
+padding:8px;
+text-align:left;
+}
+
+button{
+margin-top:20px;
+padding:12px;
+background:#003366;
+color:white;
+border:none;
+border-radius:4px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#0055aa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>EMPLOYEE HEALTH DECLARATION FORM</h1>
+
+<form>
+
+<h2>I. PERSONAL INFORMATION</h2>
+
+<label>Last Name</label>
+<input type="text">
+
+<label>First Name</label>
+<input type="text">
+
+<label>Middle Name</label>
+<input type="text">
+
+<label>Sex at Birth</label>
+<div class="checkbox-group">
+<label><input type="radio" name="sex"> Male</label>
+<label><input type="radio" name="sex"> Female</label>
+</div>
+
+<label>Date of Birth</label>
+<input type="date">
+
+<label>Age</label>
+<input type="number">
+
+<label>Birthplace</label>
+<input type="text">
+
+<label>Contact Number</label>
+<input type="text">
+
+<label>Home Address</label>
+<textarea></textarea>
+
+<label>Department / Position</label>
+<input type="text">
+
+<label>Date Accomplished</label>
+<input type="date">
+
+<h2>II. EMERGENCY CONTACT INFORMATION</h2>
+
+<label>Name</label>
+<input type="text">
+
+<label>Relationship</label>
+<input type="text">
+
+<label>Contact Number</label>
+<input type="text">
+
+<label>Address</label>
+<textarea></textarea>
+
+<h2>III. MEDICAL HISTORY</h2>
+
+<table>
+
+<tr>
+<th>Condition</th>
+<th>Yes</th>
+<th>No</th>
+<th>Details</th>
+</tr>
+
+<tr>
+<td>Hypertension / High Blood Pressure</td>
+<td><input type="radio" name="hyper"></td>
+<td><input type="radio" name="hyper"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Diabetes</td>
+<td><input type="radio" name="diabetes"></td>
+<td><input type="radio" name="diabetes"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Heart Disease</td>
+<td><input type="radio" name="heart"></td>
+<td><input type="radio" name="heart"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Kidney Disease</td>
+<td><input type="radio" name="kidney"></td>
+<td><input type="radio" name="kidney"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Asthma / Respiratory Condition</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Autoimmune Disordern</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Hepatitis (Specify Type)</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Neurological Disorder</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Mental Health Condition (work-related)</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Vision Impairment</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Hearingh Impairment</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Musculoskeletal/Mobility Issue</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Recent Hospitalization (last 2 years)</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+
+<tr>
+<td>Previous Surgery</td>
+<td><input type="radio" name="surgery"></td>
+<td><input type="radio" name="surgery"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Other Medical Condition</td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="radio" name="asthma"></td>
+<td><input type="text"></td>
+</tr>
+
+</table>
+
+<h2>IV. CURRENT MEDICATION</h2>
+
+<label>List medications that may affect work performance or safety:</label>
+<textarea rows="3"></textarea>
+
+<label>1. Do you have any condition that may affect your ability to perform job duties??</label>
+
+<div class="checkbox-group">
+<label><input type="radio" name="condition1"> Yes</label>
+<label><input type="radio" name="condition1"> No</label>
+</div>
+
+<textarea placeholder="Details"></textarea>
+
+<label>2. Are you currently under medical treatment or monitoring?</label>
+
+<div class="checkbox-group">
+<label><input type="radio" name="condition2"> Yes</label>
+<label><input type="radio" name="condition2"> No</label>
+</div>
+
+<textarea placeholder="Details"></textarea>
+
+<label>3. Has a doctor advised work restrictions?</label>
+
+<div class="checkbox-group">
+<label><input type="radio" name="condition3"> Yes</label>
+<label><input type="radio" name="condition3"> No</label>
+</div>
+
+<textarea placeholder="Details"></textarea>
+
+<h2>VI. PERSONAL & LIFESTYLE INFORMATION</h2>
+
+<label>Do you smoke tobacco products?</label>
+
+<select>
+<option>Never</option>
+<option>Former</option>
+<option>Occasional</option>
+<option>Regular</option>
+</select>
+
+<label>Do you drink alcoholic beverages?</label>
+
+<select>
+<option>None</option>
+<option>Social</option>
+<option>Weekly</option>
+<option>Frequent</option>
+</select>
+
+<h2>VII. OTHER HEALTH INFORMATION</h2>
+
+<label>Please diclose any health concern relevant to your work or workplace safety:</label>
+
+<textarea rows="3"></textarea>
+
+<h2>VIII. PRIVACY NOTICE</h2>
+
+<p>
+The information collected in this form is considered Sensitive Personal Information under the Data Privacy Act of 2012 (RA 10173).  
+It will be used solely for occupational health assessment, workplace safety, and compliance with labor and health regulations.  
+Access is restricted to authorized HR personnel.
+</p>
+
+<h2>IX. DECLARATION</h2>
+
+<label>Employee Name</label>
+<input type="text">
+
+<label>Signature</label>
+<canvas id="signature-pad" width="400" height="150" style="border:1px solid #ccc;"></canvas>
+<br>
+<button type="button" id="clear-sign">Clear Signature</button>
+<input type="hidden" name="signature" id="signature">
+
+<label>Date</label>
+<input type="date">
+
+<h2>X. FOR HR / OCCUPATIONAL HEALTH USE ONLY</h2>
+
+<label>Reviewed by</label>
+<input type="text">
+
+<label>Position</label>
+<input type="text">
+
+<label>Remarks</label>
+<textarea></textarea>
+
+<label>Work Fitness Assessment</label>
+
+<div class="checkbox-group">
+<label><input type="radio" name="fitness"> Fit to Work</label>
+<label><input type="radio" name="fitness"> Fit with Restrictions</label>
+<label><input type="radio" name="fitness"> Further Evaluation</label>
+</div>
+
+<label>Signature</label>
+<canvas id="signature-pad" width="400" height="150" style="border:1px solid #ccc;"></canvas>
+<br>
+<button type="button" id="clear-sign">Clear Signature</button>
+<input type="hidden" name="signature" id="signature">
+<label>Date</label>
+<input type="date">
+
+<button type="submit">Submit Form</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
